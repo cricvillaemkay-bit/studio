@@ -2,9 +2,9 @@
 
 import { z } from 'zod';
 import {
-  classifyTextAndProvideConfidence,
-  type ClassifyTextAndProvideConfidenceOutput,
-} from '@/ai/flows/classify-text-and-provide-confidence';
+  analyzeTextForMisinformation,
+  type AnalyzeTextForMisinformationOutput,
+} from '@/ai/flows/analyze-text-for-misinformation';
 import {
   evaluateSourceReputation,
   type EvaluateSourceReputationOutput,
@@ -22,7 +22,7 @@ const analysisSchema = z.object({
 });
 
 export interface AnalysisResult {
-  classification: ClassifyTextAndProvideConfidenceOutput;
+  classification: AnalyzeTextForMisinformationOutput;
   sourceReputation: EvaluateSourceReputationOutput | null;
   factChecking: IntegrateWithFactCheckingApiOutput | null;
 }
@@ -48,7 +48,7 @@ export async function analyzeContent(
 
   try {
     const promises = [
-      classifyTextAndProvideConfidence({ text, source: sourceUrl }),
+      analyzeTextForMisinformation({ text, source: sourceUrl }),
       sourceUrl ? evaluateSourceReputation({ sourceUrl }) : Promise.resolve(null),
       integrateWithFactCheckingApi({ text }),
     ];
@@ -61,7 +61,7 @@ export async function analyzeContent(
 
     return {
       result: {
-        classification: classification as ClassifyTextAndProvideConfidenceOutput,
+        classification: classification as AnalyzeTextForMisinformationOutput,
         sourceReputation: sourceReputation as EvaluateSourceReputationOutput | null,
         factChecking: factChecking as IntegrateWithFactCheckingApiOutput | null,
       },

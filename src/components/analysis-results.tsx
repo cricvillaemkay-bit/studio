@@ -64,7 +64,7 @@ export function AnalysisResults({ result }: { result: AnalysisResult }) {
           <Icon className={cn("h-10 w-10 mt-1 shrink-0", config.color)} />
           <div className="flex-1">
             <Badge variant={config.badgeVariant}>{classificationType}</Badge>
-            <CardTitle className="text-2xl mt-2">{classification.reason}</CardTitle>
+            <CardTitle className="text-2xl mt-2">{classification.analysis}</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="p-6">
