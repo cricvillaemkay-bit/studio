@@ -61,9 +61,9 @@ export async function analyzeContent(
 
     return {
       result: {
-        classification: classification as AnalyzeTextForMisinformationOutput,
-        sourceReputation: sourceReputation as EvaluateSourceReputationOutput | null,
-        factChecking: factChecking as IntegrateWithFactCheckingApiOutput | null,
+        classification,
+        sourceReputation,
+        factChecking,
       },
       error: null,
     };
