@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import { analyzeContent } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -34,7 +35,7 @@ function SubmitButton() {
 }
 
 export function VeritasAIClient() {
-  const [state, formAction] = useFormState(analyzeContent, initialState);
+  const [state, formAction] = useActionState(analyzeContent, initialState);
   const [showResults, setShowResults] = useState(false);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
