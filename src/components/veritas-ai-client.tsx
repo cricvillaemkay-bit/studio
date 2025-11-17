@@ -81,7 +81,7 @@ export function VeritasAIClient() {
                 <Textarea
                   id="text-content"
                   name="text"
-                  placeholder="Paste the content here... (minimum 50 characters)"
+                  placeholder="Paste the content here... (minimum 4 words)"
                   rows={10}
                   required
                   className="bg-card-foreground/5 text-base"

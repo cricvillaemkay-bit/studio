@@ -15,7 +15,9 @@ import {
 } from '@/ai/flows/integrate-with-fact-checking-apis';
 
 const analysisSchema = z.object({
-  text: z.string().min(50, 'Please enter at least 50 characters to analyze.'),
+  text: z.string().refine((text) => text.trim().split(/\s+/).length >= 4, {
+    message: 'Please enter at least 4 words to analyze.',
+  }),
   sourceUrl: z.string().url('Please enter a valid URL.').optional().or(z.literal('')),
 });
 
