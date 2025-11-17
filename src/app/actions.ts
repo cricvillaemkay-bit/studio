@@ -37,9 +37,10 @@ export async function analyzeContent(
   });
 
   if (!validatedFields.success) {
+    const fieldErrors = validatedFields.error.flatten().fieldErrors;
     return {
       result: null,
-      error: validatedFields.error.flatten().fieldErrors.text?.[0] || validatedFields.error.flatten().fieldErrors.sourceUrl?.[0] || 'Invalid input.',
+      error: fieldErrors.text?.[0] || fieldErrors.sourceUrl?.[0] || 'Invalid input.',
     };
   }
 
