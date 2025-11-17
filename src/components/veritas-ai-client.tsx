@@ -34,12 +34,46 @@ function SubmitButton() {
   );
 }
 
+function AnalysisForm({ formRef, formAction }: { formRef: React.RefObject<HTMLFormElement>; formAction: (payload: FormData) => void; }) {
+  return (
+    <form ref={formRef} action={formAction} className="space-y-6">
+      <div className="space-y-2">
+        <Label htmlFor="text-content" className="text-base">Text to Analyze</Label>
+        <Textarea
+          id="text-content"
+          name="text"
+          placeholder="Paste the content here... (minimum 4 words)"
+          rows={10}
+          required
+          className="bg-card-foreground/5 text-base"
+        />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="source-url" className="text-base">Source URL (Optional)</Label>
+        <Input
+          id="source-url"
+          name="sourceUrl"
+          type="url"
+          placeholder="https://example.com/article"
+          className="bg-card-foreground/5 text-base"
+        />
+      </div>
+      <div className="flex justify-end">
+        <SubmitButton />
+      </div>
+    </form>
+  );
+}
+
+
 export function VeritasAIClient() {
   const [state, formAction] = useActionState(analyzeContent, initialState);
   const [showResults, setShowResults] = useState(false);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+  
+  const { pending } = useFormStatus();
 
   useEffect(() => {
     if (state.error) {
@@ -58,8 +92,6 @@ export function VeritasAIClient() {
       }, 100);
     }
   }, [state, toast]);
-  
-  const { pending } = useFormStatus();
 
   return (
     <div className="container mx-auto py-8 sm:py-12 px-4">
@@ -76,32 +108,7 @@ export function VeritasAIClient() {
             <CardTitle>Content Analysis</CardTitle>
           </CardHeader>
           <CardContent>
-            <form ref={formRef} action={formAction} className="space-y-6">
-              <div className="space-y-2">
-                <Label htmlFor="text-content" className="text-base">Text to Analyze</Label>
-                <Textarea
-                  id="text-content"
-                  name="text"
-                  placeholder="Paste the content here... (minimum 4 words)"
-                  rows={10}
-                  required
-                  className="bg-card-foreground/5 text-base"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="source-url" className="text-base">Source URL (Optional)</Label>
-                <Input
-                  id="source-url"
-                  name="sourceUrl"
-                  type="url"
-                  placeholder="https://example.com/article"
-                  className="bg-card-foreground/5 text-base"
-                />
-              </div>
-              <div className="flex justify-end">
-                <SubmitButton />
-              </div>
-            </form>
+             <AnalysisForm formRef={formRef} formAction={formAction} />
           </CardContent>
         </Card>
 
